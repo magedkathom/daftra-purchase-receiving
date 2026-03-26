@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Purchase Receiving</title>
+</head>
+<body>
+
+<h3>استلام مشتريات</h3>
+
+<label>أمر الشراء:</label>
+<select id="po_list"></select>
+
+<br><br>
+
+<label>الكمية المستلمة:</label>
+<input type="number" id="qty">
+
+<br><br>
+
+<label>تاريخ الاستلام:</label>
+<input type="date" id="date">
+
+<br><br>
+
+<button onclick="save()">حفظ</button>
+
+<script>
+const API_KEY = "PUT_YOUR_API_KEY_HERE";
+const BASE_URL = "https://YOUR_SUBDOMAIN.daftra.com/api2";
+
+// جلب أوامر الشراء
+async function loadPOs() {
+  const res = await fetch(BASE_URL + "/purchases_orders", {
+    headers: {
+      "APIKEY": API_KEY
+    }
+  });
+
+  const data = await res.json();
+
+  const select = document.getElementById("po_list");
+
+  data.forEach(po => {
+    const option = document.createElement("option");
+    option.value = po.id;
+    option.text = "PO-" + po.id;
+    select.appendChild(option);
+  });
+}
+
+// زر الحفظ
+async function save() {
+  const po_id = document.getElementById("po_list").value;
+  const qty = document.getElementById("qty").value;
+  const date = document.getElementById("date").value;
+
+  alert("تم الالتقاط (الخطوات القادمة سنربط API)");
+}
+
+loadPOs();
+</script>
+
+</body>
+</html>
